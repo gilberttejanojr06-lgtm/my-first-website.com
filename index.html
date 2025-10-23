@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Dagupan Milktea House - Login</title>
+<style>
+:root {
+  --primary:#6366f1;
+  --secondary:#8b5cf6;
+  --accent:#3b82f6;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  overflow:hidden;
+  padding:20px;
+}
+
+/* Floating background */
+.floating-bg {
+  position:absolute;
+  width:180px;
+  height:180px;
+  background:radial-gradient(circle, rgba(99,102,241,0.3) 0%, transparent 70%);
+  border-radius:50%;
+  animation:float 12s infinite linear;
+  z-index:0;
+}
+.floating-bg:nth-child(2) {
+  top:10%;
+  left:65%;
+}
+
+@keyframes float {
+  0%{transform:translate(0,0) rotate(0deg);}
+  25%{transform:translate(40px,60px) rotate(90deg);}
+  50%{transform:translate(-30px,80px) rotate(180deg);}
+  75%{transform:translate(-60px,-40px) rotate(270deg);}
+  100%{transform:translate(0,0) rotate(360deg);}
+}
+
+/* Container */
+.container {
+  position:relative;
+  width:100%;
+  max-width:400px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+  padding:30px 20px 60px;
+  box-shadow:0 6px 25px rgba(0,0,0,0.25);
+  border:1px solid rgba(255,255,255,0.2);
+  text-align:center;
+  color:white;
+  z-index:1;
+}
+
+.title {
+  font-size:24px;
+  font-weight:700;
+  color:white;
+  margin-bottom:20px;
+  line-height:1.4;
+}
+
+/* Toggle Buttons */
+.form-toggle {
+  display:flex;
+  gap:8px;
+  margin-bottom:18px;
+}
+.toggle-btn {
+  flex:1;
+  padding:10px;
+  font-size:15px;
+  border:none;
+  border-radius:10px;
+  background:rgba(255,255,255,0.15);
+  color:#fff;
+  font-weight:600;
+  transition:0.3s;
+  cursor:pointer;
+}
+.toggle-btn.active {
+  background:var(--accent);
+  box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* Inputs */
+.form-group {
+  margin-bottom:15px;
+  position:relative;
+}
+.name-group {
+  display:flex;
+  gap:6px;
+}
+.name-group input { width:33%; }
+
+input, select {
+  width:100%;
+  padding:12px;
+  font-size:15px;
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:8px;
+  color:#fff;
+  outline:none;
+}
+input::placeholder, select {
+  color:rgba(255,255,255,0.8);
+}
+input:focus, select:focus {
+  border-color:var(--accent);
+  background:rgba(255,255,255,0.25);
+}
+
+.toggle-pass {
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  color:white;
+  font-size:14px;
+}
+
+/* Buttons */
+button[type="submit"] {
+  width:100%;
+  padding:12px;
+  background:var(--accent);
+  border:none;
+  border-radius:10px;
+  color:white;
+  font-weight:700;
+  font-size:16px;
+  letter-spacing:0.5px;
+  margin-top:5px;
+  transition:0.3s;
+  cursor:pointer;
+}
+button[type="submit"]:active {
+  transform:scale(0.98);
+}
+
+.forgot-password {
+  text-align:right;
+  margin-bottom:10px;
+}
+.forgot-password a, .back-link a {
+  color:#a5b4fc;
+  font-size:13px;
+  text-decoration:none;
+}
+.forgot-password a:hover, .back-link a:hover {
+  color:#fff;
+}
+
+/* Alerts */
+.alert {
+  font-size:14px;
+  padding:8px;
+  border-radius:6px;
+  margin-bottom:10px;
+  display:none;
+  color:#fff;
+}
+.alert.error { background:rgba(255,0,0,0.4); }
+.alert.success { background:rgba(0,255,0,0.3); }
+
+/* Social */
+.social-login {
+  margin-top:20px;
+  font-size:14px;
+  color:rgba(255,255,255,0.9);
+}
+.social-icons {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:10px;
+}
+.social-icons img {
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  transition:transform 0.3s;
+}
+.social-icons img:active { transform:scale(0.9); }
+
+.hidden { display:none; }
+
+.avatar-preview {
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  margin-bottom:10px;
+  cursor:pointer;
+}
+
+/* Back to Admin Button */
+.back-admin {
+  position:absolute;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.3);
+  color:#fff;
+  padding:10px 20px;
+  border-radius:12px;
+  font-weight:600;
+  font-size:14px;
+  text-decoration:none;
+  transition:0.3s;
+}
+.back-admin:hover {
+  background:var(--accent);
+  box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* Responsive */
+@media (max-width:480px){
+  .container { max-width: 90%; padding: 25px 15px 50px; }
+  .title { font-size:20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="floating-bg"></div>
+<div class="floating-bg"></div>
+
+<div class="container">
+  <h1 class="title">🌟 Welcome to<br>Dagupan Milktea House 🌟</h1>
+
+  <div class="form-toggle">
+    <button class="toggle-btn active" onclick="showForm('login')">Sign In</button>
+    <button class="toggle-btn" onclick="showForm('signup')">Sign Up</button>
+  </div>
+
+  <div id="alertBox" class="alert"></div>
+
+  <!-- Login Form -->
+  <form id="loginForm" onsubmit="handleLogin(event)">
+    <div class="form-group">
+      <input type="email" placeholder="Email" id="loginEmail" required>
+    </div>
+    <div class="form-group">
+      <input type="password" placeholder="Password" id="loginPassword" required>
+      <span class="toggle-pass" onclick="togglePassword('loginPassword')">👁️</span>
+    </div>
+    <div class="forgot-password">
+      <a href="#" onclick="showForm('forgot')">Forgot Password?</a>
+    </div>
+    <button type="submit">Login</button>
+  </form>
+
+  <!-- Signup Form -->
+  <form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
+    <div class="form-group">
+      <img id="signupAvatar" class="avatar-preview" src="https://cdn-icons-png.flaticon.com/512/4140/4140037.png" title="Click to change">
+      <input type="file" id="avatarInputSignup" accept="image/*" style="display:none;">
+    </div>
+    <div class="form-group name-group">
+      <input type="text" placeholder="First" required>
+      <input type="text" placeholder="M" maxlength="1">
+      <input type="text" placeholder="Last" required>
+    </div>
+    <div class="form-group">
+      <select id="gender" required>
+        <option value="" disabled selected>Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <input type="email" placeholder="Email" id="signupEmail" required>
+    </div>
+    <div class="form-group">
+      <input type="tel" placeholder="Contact No." required>
+    </div>
+    <div class="form-group">
+      <input type="password" placeholder="Password" id="signupPassword" required>
+      <span class="toggle-pass" onclick="togglePassword('signupPassword')">👁️</span>
+    </div>
+    <div class="form-group">
+      <input type="password" placeholder="Confirm Password" id="confirmPassword" required>
+      <span class="toggle-pass" onclick="togglePassword('confirmPassword')">👁️</span>
+    </div>
+    <button type="submit">Create Account</button>
+  </form>
+
+  <!-- Forgot Password Form -->
+  <form id="forgotForm" class="hidden" onsubmit="handleForgot(event)">
+    <div class="form-group">
+      <input type="email" placeholder="Email" id="forgotEmail" required>
+    </div>
+    <div class="form-group">
+      <input type="password" placeholder="New Password" id="newPassword" required>
+      <span class="toggle-pass" onclick="togglePassword('newPassword')">👁️</span>
+    </div>
+    <div class="form-group">
+      <input type="password" placeholder="Confirm Password" id="confirmNewPassword" required>
+      <span class="toggle-pass" onclick="togglePassword('confirmNewPassword')">👁️</span>
+    </div>
+    <button type="submit">Reset</button>
+    <div class="back-link">
+      <a href="#" onclick="showForm('login')">← Back to Login</a>
+    </div>
+  </form>
+
+  <div class="social-login">
+    <p>Or continue with</p>
+    <div class="social-icons">
+      <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png" alt="Google">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+      <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub">
+    </div>
+  </div>
+
+  <a href="admin.html" class="back-admin">← Back to Admin</a>
+</div>
+
+<script>
+function getUsers(){ return JSON.parse(localStorage.getItem("users") || "[]"); }
+function saveUsers(users){ localStorage.setItem("users", JSON.stringify(users)); }
+function showAlert(msg,type="error"){
+  const a=document.getElementById("alertBox");
+  a.textContent=msg;
+  a.className="alert "+type;
+  a.style.display="block";
+  setTimeout(()=>a.style.display="none",2500);
+}
+
+function handleSignup(e){
+  e.preventDefault();
+  const firstName=document.querySelector('#signupForm input[placeholder="First"]').value.trim();
+  const middleInitial=document.querySelector('#signupForm input[placeholder="M"]').value.trim();
+  const lastName=document.querySelector('#signupForm input[placeholder="Last"]').value.trim();
+  const gender=document.getElementById("gender").value;
+  const email=document.getElementById("signupEmail").value.trim();
+  const contact=document.querySelector('#signupForm input[placeholder="Contact No."]').value.trim();
+  const password=document.getElementById("signupPassword").value;
+  const confirm=document.getElementById("confirmPassword").value;
+  if(password!==confirm) return showAlert("⚠️ Passwords don't match!");
+  let users = getUsers();
+  if(users.some(u => u.email === email)) return showAlert("⚠️ Email already registered!");
+  const user = { firstName, middleInitial, lastName, gender, email, contact, password, avatar: avatarDataSignup || "https://cdn-icons-png.flaticon.com/512/4140/4140037.png" };
+  users.push(user);
+  saveUsers(users);
+  localStorage.setItem("user", JSON.stringify(user));
+  showAlert("✅ Account created!","success");
+  setTimeout(()=>window.location.href="home.html",1000);
+}
+
+const signupAvatar = document.getElementById("signupAvatar");
+const avatarInputSignup = document.getElementById("avatarInputSignup");
+let avatarDataSignup = null;
+signupAvatar.addEventListener("click",()=>avatarInputSignup.click());
+avatarInputSignup.addEventListener("change",e=>{
+  const file = e.target.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = evt => { avatarDataSignup = evt.target.result; signupAvatar.src = avatarDataSignup; }
+    reader.readAsDataURL(file);
+  }
+});
+
+function handleLogin(e){
+  e.preventDefault();
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+  const users = getUsers();
+  const user = users.find(u => u.email===email);
+  if(!user) return showAlert("❌ Email not found!");
+  if(user.password!==password) return showAlert("❌ Wrong password!");
+  localStorage.setItem("user",JSON.stringify(user));
+  showAlert("✅ Login successful!","success");
+  setTimeout(()=>window.location.href="home.html",1000);
+}
+
+function handleForgot(e){
+  e.preventDefault();
+  const email=document.getElementById("forgotEmail").value.trim();
+  const newPass=document.getElementById("newPassword").value;
+  const confirm=document.getElementById("confirmNewPassword").value;
+  let users = getUsers();
+  let user = users.find(u => u.email===email);
+  if(!user) return showAlert("❌ Account not found.");
+  if(newPass!==confirm) return showAlert("⚠️ Passwords don't match!");
+  user.password=newPass;
+  saveUsers(users);
+  localStorage.setItem("user",JSON.stringify(user));
+  showAlert("✅ Password updated!","success");
+  setTimeout(()=>showForm('login'),1200);
+}
+
+function showForm(type){
+  ['loginForm','signupForm','forgotForm'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('active'));
+  if(type==='login'){
+    document.getElementById('loginForm').classList.remove('hidden');
+    document.querySelectorAll('.toggle-btn')[0].classList.add('active');
+  } else if(type==='signup'){
+    document.getElementById('signupForm').classList.remove('hidden');
+    document.querySelectorAll('.toggle-btn')[1].classList.add('active');
+  } else document.getElementById('forgotForm').classList.remove('hidden');
+}
+
+function togglePassword(id){
+  const input=document.getElementById(id);
+  input.type = input.type==="password" ? "text" : "password";
+}
+</script>
+</body>
+</html>
